@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;700&family=Nanum+Gothic+Coding:wght@700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.39.1/dist/galmuri.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kfonts/neodgm@0.5.0/index.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,39 +28,49 @@
       <!-- 메인. 숫자와 안내는 app.js의 drawMain이 채운다 -->
       <section class="screen" id="screen-main" hidden>
         <h1 class="app-name">거지에서 재벌까지</h1>
-        <img class="character" id="main-character" alt="">
-        <p class="stage-name" id="stage-name"></p>
-        <p class="meme-line"><span class="meme" id="stage-meme"></span></p>
-
-        <div class="card">
-          <p class="label">누적 코인</p>
-          <p class="coins" id="coins"></p>
-          <div class="bar" id="coin-bar" role="progressbar" aria-label="다음 단계까지 진행도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-          <p id="next-stage"></p>
+        <div class="world">
+          <canvas id="main-world" aria-hidden="true"></canvas>
+          <p class="hud" id="hud-coins" aria-hidden="true"></p>
+          <img class="world-character" id="main-character" alt="">
+        </div>
+        <div class="say">
+          <p class="name-tag" id="stage-name"></p>
+          <p class="note" id="stage-meme"></p>
         </div>
 
-        <div class="card">
-          <h2>오늘의 목표</h2>
-          <ul class="rows">
+        <div class="win">
+          <h2 class="win-title">누적 코인</h2>
+          <div class="win-body">
+            <p class="coins" id="coins"></p>
+            <div class="gauge" id="coin-bar" role="progressbar" aria-label="다음 단계까지 진행도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <p id="next-stage"></p>
+          </div>
+        </div>
+
+        <div class="win">
+          <h2 class="win-title">오늘의 목표</h2>
+          <ul class="win-body rows">
             <li>
               <div><p class="label">학습</p><p class="small" id="main-study"></p></div>
-              <span class="reward">+200</span>
+              <span class="plus">+200</span>
             </li>
             <li>
               <div><p class="label">식단</p><p class="small" id="main-diet"></p></div>
-              <span class="reward">+200</span>
+              <span class="plus">+200</span>
             </li>
             <li>
               <div><p class="label">운동</p><p class="small" id="main-exercise"></p></div>
-              <span class="reward">+200</span>
+              <span class="plus">+200</span>
             </li>
           </ul>
         </div>
 
-        <div class="card">
-          <h2>추가 보상</h2>
-          <p class="label" id="bonus-count"></p>
-          <p id="bonus-guide"></p>
+        <div class="win">
+          <h2 class="win-title">추가 보상</h2>
+          <div class="win-body">
+            <p class="label" id="bonus-count"></p>
+            <p id="bonus-guide"></p>
+          </div>
         </div>
       </section>
 
@@ -232,6 +245,7 @@
   </div>
 
   <script src="foods.js"></script>
+  <script src="world.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

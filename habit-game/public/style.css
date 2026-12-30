@@ -135,21 +135,6 @@ button, input { font: inherit; color: inherit; }
   object-fit: contain;
 }
 
-/* 단계가 바뀌어도 자리와 높이가 같다 */
-.character {
-  display: block;
-  width: 100%;
-  height: 280px;
-  object-fit: contain;
-}
-
-.stage-name {
-  font-family: var(--font-title);
-  font-size: 34px;
-  line-height: 1.2;
-  text-align: center;
-}
-
 .character-line { display: flex; align-items: center; gap: 16px; }
 .character-small { width: 64px; height: 96px; object-fit: contain; }
 
@@ -206,7 +191,6 @@ button, input { font: inherit; color: inherit; }
 .muted { font-size: 14px; color: var(--locked-ink); }
 .source { font-size: 14px; text-align: center; }
 
-.coins { font-family: var(--font-title); font-size: 44px; line-height: 1.1; }
 .timer {
   font-family: var(--font-title);
   font-size: clamp(44px, 15vw, 60px);
@@ -349,3 +333,135 @@ dialog {
 }
 dialog::backdrop { background: rgb(21 21 21 / 0.6); }
 dialog h2 { text-align: center; }
+
+/* ---------- 새 디자인 (docs/design.md) ---------- */
+/* 지금은 메인 화면만 새 디자인이다. 나머지 화면은 전체 시안을 확인한 뒤 바꾼다 */
+
+:root {
+  --base: #fadb8a;       /* 바탕: 노랑과 베이지의 중간색 */
+  --navy: #17203a;       /* 글자, 테두리 */
+  --win: #fffdf5;        /* 창 바탕 */
+  --win-title: #17347f;  /* 창 제목 줄 */
+  --blue: #1f5bd1;       /* 누를 수 있는 것, 진행 막대 */
+  --gold: #ffcb3d;       /* 코인과 보상 */
+  --sub: #5a6178;        /* 보조 글자 */
+
+  --font-pixel: Galmuri11, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;                 /* 12의 배수 크기만 */
+  --font-note: "Neo둥근모", NeoDunggeunmo, "Apple SD Gothic Neo", "Malgun Gothic", monospace;  /* 16의 배수 크기만 */
+  --font-ui: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+.app[data-screen="main"] { --bg: var(--base); --on-bg: var(--navy); font-family: var(--font-ui); }
+.app[data-screen="main"] .content { padding: 14px 14px 26px; }
+.app[data-screen="main"] .app-name { font: 700 12px/20px var(--font-pixel); }
+#screen-main { gap: 18px; }
+#screen-main .app-name { margin-bottom: -10px; }
+
+/* 픽셀 세계가 보이는 그림 칸 */
+.world { position: relative; height: 300px; border: 3px solid var(--navy); }
+.world canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.world-character {
+  position: absolute;
+  bottom: 30px; /* 발이 땅 윗면에 닿는 높이 */
+  left: 50%;
+  height: 246px;
+  transform: translateX(-50%);
+}
+.hud {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  background: var(--navy);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font: 700 12px/20px var(--font-pixel);
+}
+.hud::before {
+  content: "";
+  width: 10px;
+  height: 12px;
+  background: var(--gold);
+  box-shadow: inset -3px 0 0 #d99a16, 0 0 0 2px #7a4a08;
+}
+
+/* 대사창. 밈 문장과 알림을 넣는다 */
+.say {
+  position: relative;
+  padding: 14px 16px;
+  background: var(--win);
+  color: var(--navy);
+  border: 3px solid var(--navy);
+  box-shadow: 0 4px 0 var(--navy);
+}
+.say:has(.name-tag) { margin-top: 8px; padding-top: 22px; }
+.name-tag {
+  position: absolute;
+  top: -15px;
+  left: 10px;
+  padding: 1px 10px;
+  background: var(--gold);
+  border: 3px solid var(--navy);
+  font: 400 16px/20px var(--font-note);
+}
+.note { font: 400 16px/24px var(--font-note); }
+
+/* 제목 줄이 있는 창 */
+.win {
+  background: var(--win);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  box-shadow: 0 4px 0 var(--navy);
+}
+.win-title {
+  padding: 4px 12px;
+  background: var(--win-title);
+  color: #ffffff;
+  border-bottom: 2px solid var(--navy);
+  font: 400 16px/20px var(--font-note);
+}
+.win-body { display: flex; flex-direction: column; gap: 12px; padding: 14px; }
+.win .rows { gap: 0; }
+.win .rows li { padding: 8px 0; }
+.win .rows li:first-child { padding-top: 0; }
+.win .rows li:last-child { padding-bottom: 0; }
+.win .rows li + li { border-top: 1px solid #dadbdf; }
+.win .small { color: var(--sub); }
+.win .coins { font: 700 36px/1 var(--font-pixel); }
+.plus {
+  padding: 0 7px;
+  background: var(--gold);
+  border: 2px solid var(--navy);
+  font: 700 12px/20px var(--font-pixel);
+  white-space: nowrap;
+}
+
+/* 칸으로 나뉜 진행 막대 */
+.gauge { height: 20px; padding: 2px; background: #ffffff; border: 2px solid var(--navy); }
+.gauge span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--blue) 0 10px, transparent 10px 12px);
+}
+
+/* 지금 있는 화면은 굵은 글자와 금색 띠로 표시한다 */
+.app[data-screen="main"] .menu { border-top-color: var(--navy); }
+.app[data-screen="main"] .menu button {
+  padding-bottom: 5px;
+  border: 0;
+  border-top: 5px solid transparent;
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 400;
+}
+.app[data-screen="main"] .menu button[aria-current="page"] {
+  background: none;
+  border-top-color: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+}
+.app[data-screen="main"] .menu button:focus-visible { outline: 2px solid var(--blue); outline-offset: -4px; }

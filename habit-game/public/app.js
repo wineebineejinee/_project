@@ -387,7 +387,7 @@ function setText(id, text) {
 // 1300을 1,300으로 적는다
 const withComma = (number) => number.toLocaleString('ko-KR');
 
-// 단계가 바뀌면 그림, 문장, 배경색을 함께 바꾼다
+// 단계가 바뀌면 그림, 문장, 배경을 함께 바꾼다
 function drawCharacter() {
   const stage = currentStage();
   // 캐릭터 고르기에서는 1단계 배경색을 쓴다
@@ -398,6 +398,7 @@ function drawCharacter() {
   setText('settings-character-name', CHARACTERS[state.character]);
   setText('stage-name', `${stage}단계 ${STAGES[stage].name}`);
   setText('stage-meme', MEMES[`stage${stage}`]);
+  drawWorld(document.getElementById('main-world'), stage);
 }
 
 // 다음 추가 보상에 부족한 목표를 알려준다
@@ -414,6 +415,7 @@ function drawMain() {
   const stage = currentStage();
   const next = STAGES[stage + 1];
   setText('coins', withComma(state.coins));
+  setText('hud-coins', withComma(state.coins));
   setText('next-stage', next ? `다음 단계까지 ${withComma(next.coins - state.coins)}코인` : '최고 단계예요');
   const from = STAGES[stage].coins;
   setBar(document.getElementById('coin-bar'),
@@ -929,6 +931,7 @@ function showScreen(name) {
     drawStudy();
   }
   currentScreen = name;
+  app.dataset.screen = name; // 화면마다 모양을 다르게 할 때 쓴다 (style.css)
 
   for (const screen of document.querySelectorAll('.screen')) {
     screen.hidden = screen.id !== `screen-${name}`;
@@ -1091,6 +1094,9 @@ window.addEventListener('storage', () => {
     showScreen('pick');
   }
 });
+
+// 화면 너비가 바뀌면 배경을 다시 그린다
+window.addEventListener('resize', drawCharacter);
 
 catchUp();
 drawAll();

@@ -11,3 +11,6 @@ __pycache__/
 
 # 식약처 음식 자료 원본. 커서 올리지 않는다 (make_foods.py로 foods.js를 만든다)
 food-data.csv
+
+# 발표 예비용 시연 녹화
+demo-recording.webm

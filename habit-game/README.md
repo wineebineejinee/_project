@@ -45,11 +45,18 @@ GEMINI_API_KEY=여기에_키를_붙여넣기
 
 ## Vercel에 배포하기
 
-1. Vercel에서 이 GitHub 저장소를 가져온다.
-2. **Root Directory를 `habit-game`으로 지정한다.** 지정하지 않으면 저장소 맨 위의 Next.js 시안이 배포된다.
-3. Environment Variables에 `GEMINI_API_KEY`를 넣는다.
-4. 배포한다. **키를 넣거나 바꾼 뒤에는 꼭 다시 배포한다.**
-5. 휴대폰으로 접속해 사진 인증까지 확인한다.
+Vercel은 GitHub에 올린 코드를 가져가 인터넷 주소로 열어 주는 서비스다. 노트북에서만 시연한다면 하지 않아도 된다. 친구들이 휴대폰으로 접속하려면 필요하다.
+
+1. [vercel.com/new](https://vercel.com/new)에 들어가 **Continue with GitHub**로 로그인한다. 처음이면 개인용 무료 플랜인 **Hobby**를 고른다. 결제 수단은 넣지 않는다.
+2. 저장소 목록에서 `_project`를 찾아 **Import**를 누른다. 보이지 않으면 GitHub 권한 설정에서 이 저장소를 Vercel에 허용한다.
+3. **Root Directory** 옆의 **Edit**를 눌러 `habit-game`을 고른다. 고르지 않으면 저장소 맨 위의 Next.js 시안이 배포된다.
+4. **Environment Variables**를 펼쳐 Key에 `GEMINI_API_KEY`, Value에 키를 붙여넣는다. 키는 `.env` 파일의 `=` 뒤에 있다. 종류를 고르는 칸이 있으면 Secret을 고른다.
+5. **Deploy**를 누르고 끝날 때까지 기다린다. 나머지 설정은 바꾸지 않는다.
+6. 프로젝트 화면의 **Domains**에 나온 대표 주소를 친구들에게 알린다. 배포할 때마다 새로 생기는 긴 주소는 로그인을 요구할 수 있으므로 알리지 않는다.
+7. 휴대폰으로 대표 주소를 열어 사진 인증까지 확인한다.
+
+**키를 넣거나 바꾼 뒤에는 꼭 다시 배포한다.** Deployments에서 맨 위 배포의 `...`를 누르고 **Redeploy**를 고른다.
+연결한 뒤에는 GitHub의 `main`에 올릴 때마다 자동으로 다시 배포된다.
 
 ## 친구들에게 알릴 것
 

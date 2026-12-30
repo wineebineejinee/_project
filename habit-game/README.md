@@ -85,6 +85,7 @@ Vercel은 GitHub에 올린 코드를 가져가 인터넷 주소로 열어 주는
 | `requirements.txt`, `.python-version` | 필요한 라이브러리와 Python 버전 |
 | `public/index.html`, `style.css` | 화면 |
 | `public/app.js` | 게임 동작. 밈 문장은 `MEMES`에 모여 있다 |
+| `public/world.js` | 메인과 캐릭터 고르기의 픽셀 배경. 단계마다 다르다 |
 | `public/foods.js` | 기본 음식의 1인분 열량과 단백질 |
 | `make_foods.py` | 식약처 음식 자료(CSV)를 `foods.js`로 바꾸는 코드 |
 | `public/images/` | 캐릭터 그림 15장 |

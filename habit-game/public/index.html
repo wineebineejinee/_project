@@ -7,7 +7,10 @@
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;700&family=Nanum+Gothic+Coding:wght@700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.39.1/dist/galmuri.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kfonts/neodgm@0.5.0/index.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,65 +20,81 @@
 
       <!-- 캐릭터 고르기 (P-1). 버튼 3개는 app.js가 만든다 -->
       <section class="screen" id="screen-pick" hidden>
-        <h1 class="app-name app-name-big">거지에서 재벌까지</h1>
-        <p class="pick-guide">캐릭터를 골라주세요</p>
-        <div class="pick-list" id="pick-list"></div>
+        <h1 class="app-name-big">거지에서 재벌까지</h1>
+        <div class="say"><p class="note">캐릭터를 골라주세요</p></div>
+        <div>
+          <div class="world pick-world"><canvas id="pick-world" aria-hidden="true"></canvas></div>
+          <div class="pick-list" id="pick-list"></div>
+        </div>
       </section>
 
       <!-- 메인. 숫자와 안내는 app.js의 drawMain이 채운다 -->
       <section class="screen" id="screen-main" hidden>
         <h1 class="app-name">거지에서 재벌까지</h1>
-        <img class="character" id="main-character" alt="">
-        <p class="stage-name" id="stage-name"></p>
-        <p class="meme-line"><span class="meme" id="stage-meme"></span></p>
-
-        <div class="card">
-          <p class="label">누적 코인</p>
-          <p class="coins" id="coins"></p>
-          <div class="bar" id="coin-bar" role="progressbar" aria-label="다음 단계까지 진행도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-          <p id="next-stage"></p>
+        <div class="world">
+          <canvas id="main-world" aria-hidden="true"></canvas>
+          <p class="hud" id="hud-coins" aria-hidden="true"></p>
+          <img class="world-character" id="main-character" alt="">
+        </div>
+        <div class="say">
+          <p class="name-tag" id="stage-name"></p>
+          <p class="note" id="stage-meme"></p>
         </div>
 
-        <div class="card">
-          <h2>오늘의 목표</h2>
-          <ul class="rows">
+        <div class="win">
+          <h2 class="win-title">누적 코인</h2>
+          <div class="win-body">
+            <p class="coins" id="coins"></p>
+            <div class="gauge" id="coin-bar" role="progressbar" aria-label="다음 단계까지 진행도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <p id="next-stage"></p>
+          </div>
+        </div>
+
+        <div class="win">
+          <h2 class="win-title">오늘의 목표</h2>
+          <ul class="win-body rows">
             <li>
               <div><p class="label">학습</p><p class="small" id="main-study"></p></div>
-              <span class="reward">+200</span>
+              <span class="plus">+200</span>
             </li>
             <li>
               <div><p class="label">식단</p><p class="small" id="main-diet"></p></div>
-              <span class="reward">+200</span>
+              <span class="plus">+200</span>
             </li>
             <li>
               <div><p class="label">운동</p><p class="small" id="main-exercise"></p></div>
-              <span class="reward">+200</span>
+              <span class="plus">+200</span>
             </li>
           </ul>
         </div>
 
-        <div class="card">
-          <h2>추가 보상</h2>
-          <p class="label" id="bonus-count"></p>
-          <p id="bonus-guide"></p>
+        <div class="win">
+          <h2 class="win-title">추가 보상</h2>
+          <div class="win-body">
+            <p class="label" id="bonus-count"></p>
+            <p id="bonus-guide"></p>
+          </div>
         </div>
       </section>
 
       <!-- 학습 (S-1~S-3). 그림, 문장, 숫자는 app.js의 drawStudy가 채운다 -->
       <section class="screen" id="screen-study" hidden>
         <h1>오늘의 학습</h1>
-        <pre class="ascii" id="study-art"></pre>
-        <p class="meme-line"><span class="meme" id="study-meme"></span></p>
+        <div class="console"><pre class="ascii" id="study-art"></pre></div>
+        <div class="say"><p class="note" id="study-meme"></p></div>
         <p class="reward-big" id="study-reward" hidden>+200코인</p>
-        <div class="card">
-          <p class="timer" id="study-timer"></p>
-          <div class="bar" id="study-bar" role="progressbar" aria-label="다음 보상까지 진행도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-          <div class="buttons">
-            <button type="button" class="button primary" id="study-start">시작</button>
-            <button type="button" class="button" id="study-stop">멈춤</button>
+        <div class="win">
+          <h2 class="win-title">타이머</h2>
+          <div class="win-body">
+            <p class="timer" id="study-timer"></p>
+            <div class="gauge" id="study-bar" role="progressbar" aria-label="다음 보상까지 진행도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <div class="buttons">
+              <button type="button" class="button primary" id="study-start">시작</button>
+              <button type="button" class="button" id="study-stop">멈춤</button>
+            </div>
+            <p class="pair"><span class="label">다음 보상까지</span> <span id="study-left"></span></p>
+            <p class="pair"><span class="label">오늘 합계</span> <span id="study-total"></span></p>
           </div>
-          <p class="pair"><span class="label">다음 보상까지</span> <span id="study-left"></span></p>
-          <p class="pair"><span class="label">오늘 합계</span> <span id="study-total"></span></p>
         </div>
       </section>
 
@@ -83,10 +102,10 @@
       <section class="screen" id="screen-diet" hidden>
         <h1>오늘 먹은 한 끼</h1>
 
-        <!-- 그림과 판정 결과. 통과하지 못했을 때는 아래 카드 뒤로 옮긴다 -->
+        <!-- 그림과 판정 결과. 통과하지 못했을 때는 아래 창 뒤로 옮긴다 -->
         <div class="scene" id="diet-scene">
-          <pre class="ascii" id="diet-art"></pre>
-          <p class="meme-line" id="diet-meme-line"><span class="meme" id="diet-meme"></span></p>
+          <div class="console"><pre class="ascii" id="diet-art"></pre></div>
+          <div class="say" id="diet-meme-line"><p class="note" id="diet-meme"></p></div>
           <div class="receipt-shadow" id="receipt">
             <div class="receipt">
               <h2>한 끼 영수증</h2>
@@ -95,42 +114,54 @@
               <p class="pair label"><span>단백질</span> <span id="receipt-protein"></span></p>
             </div>
           </div>
-          <div class="card" id="diet-result">
-            <p class="result" id="diet-result-title"></p>
-            <p id="diet-result-reason"></p>
-            <p id="diet-result-reward">200코인을 받았어요. 다음 끼니도 입력할 수 있어요</p>
+          <div class="win" id="diet-result">
+            <h2 class="win-title" id="diet-result-title"></h2>
+            <div class="win-body note">
+              <p id="diet-result-reason"></p>
+              <p id="diet-result-reward">200코인을 받았어요. 다음 끼니도 입력할 수 있어요</p>
+            </div>
           </div>
         </div>
 
-        <div class="card" id="diet-card">
-          <form id="food-form">
-            <div class="input-line">
-              <input class="input" id="food-input" type="text" placeholder="음식 이름" aria-label="음식 이름" autocomplete="off">
-              <button type="submit" class="button primary">담기</button>
+        <div class="stack" id="diet-card">
+          <div class="win">
+            <div class="win-body">
+              <form id="food-form">
+                <div class="input-line">
+                  <input class="input" id="food-input" type="text" placeholder="음식 이름" aria-label="음식 이름" autocomplete="off">
+                  <button type="submit" class="button primary">담기</button>
+                </div>
+                <ul class="suggest" id="suggest" aria-label="비슷한 음식" hidden></ul>
+              </form>
+              <div class="notice" id="not-found" role="status" hidden>
+                <p class="note">목록에 없는 음식이에요. 비슷한 음식을 고르거나 새로 추가해 주세요</p>
+                <button type="button" class="button" id="food-new">새로 추가</button>
+              </div>
             </div>
-            <ul class="suggest" id="suggest" aria-label="비슷한 음식" hidden></ul>
-          </form>
-          <div class="notice" id="not-found" role="status" hidden>
-            <p>목록에 없는 음식이에요. 비슷한 음식을 고르거나 새로 추가해 주세요</p>
-            <button type="button" class="button" id="food-new">새로 추가</button>
           </div>
-          <h2>담은 음식 (통과하면 비워짐)</h2>
-          <p class="muted" id="meal-empty">아직 없어요</p>
-          <ul class="rows" id="meal"></ul>
-          <button type="button" class="button primary" id="judge">판정하기</button>
+          <div class="win">
+            <h2 class="win-title">담은 음식 (통과하면 비워짐)</h2>
+            <div class="win-body">
+              <p class="muted" id="meal-empty">아직 없어요</p>
+              <ul class="rows" id="meal"></ul>
+              <button type="button" class="button primary" id="judge">판정하기</button>
+            </div>
+          </div>
         </div>
 
         <!-- 새로 추가 (D-7) -->
-        <form class="card" id="add-form" novalidate hidden>
-          <h2>새로 추가</h2>
-          <label class="field">음식 이름 <input class="input" id="add-name" type="text" autocomplete="off"></label>
-          <label class="field">열량 (kcal) <input class="input" id="add-kcal" type="text" inputmode="decimal" autocomplete="off"></label>
-          <label class="field">단백질 (g) <input class="input" id="add-protein" type="text" inputmode="decimal" autocomplete="off"></label>
-          <p class="muted">포장지의 영양정보를 보고 1인분 값을 적어주세요</p>
-          <p class="label" id="add-message" role="alert"></p>
-          <div class="buttons">
-            <button type="button" class="button" id="add-cancel">취소</button>
-            <button type="submit" class="button primary">저장</button>
+        <form class="win" id="add-form" novalidate hidden>
+          <h2 class="win-title">새로 추가</h2>
+          <div class="win-body">
+            <label class="field">음식 이름 <input class="input" id="add-name" type="text" autocomplete="off"></label>
+            <label class="field">열량 (kcal) <input class="input" id="add-kcal" type="text" inputmode="decimal" autocomplete="off"></label>
+            <label class="field">단백질 (g) <input class="input" id="add-protein" type="text" inputmode="decimal" autocomplete="off"></label>
+            <p class="muted">포장지의 영양정보를 보고 1인분 값을 적어주세요</p>
+            <p class="note" id="add-message" role="alert"></p>
+            <div class="buttons">
+              <button type="button" class="button" id="add-cancel">취소</button>
+              <button type="submit" class="button primary">저장</button>
+            </div>
           </div>
         </form>
 
@@ -140,27 +171,32 @@
       <!-- 운동 (E-1~E-6). 내용은 app.js의 drawExercise가 채운다 -->
       <section class="screen" id="screen-exercise" hidden>
         <h1>운동 사진 인증</h1>
-        <pre class="ascii" id="exercise-art"></pre>
-        <p class="meme-line" id="exercise-meme-line"><span class="meme" id="exercise-meme"></span></p>
-        <div class="card">
-          <div class="exercise-result" role="status">
-            <p class="result" id="exercise-title"></p>
-            <p id="exercise-reason"></p>
+        <div class="console"><pre class="ascii" id="exercise-art"></pre></div>
+        <div class="say" id="exercise-meme-line"><p class="note" id="exercise-meme"></p></div>
+        <div class="win" id="exercise-result" role="status">
+          <h2 class="win-title" id="exercise-title"></h2>
+          <div class="win-body">
+            <p class="note" id="exercise-reason"></p>
+            <div id="exercise-reward">
+              <p class="label">보상 내역</p>
+              <ul class="rows">
+                <li><span>운동 인증</span> <span class="plus">+200</span></li>
+                <li id="exercise-bonus"><span>추가 보상 (3개 목표 달성)</span> <span class="plus">+300</span></li>
+                <li class="label"><span>이번에 받은 코인</span> <span class="plus" id="exercise-earned"></span></li>
+              </ul>
+            </div>
           </div>
-          <div id="exercise-reward">
-            <h2>보상 내역</h2>
-            <ul class="rows">
-              <li><span>운동 인증</span> <span class="reward">+200</span></li>
-              <li id="exercise-bonus"><span>추가 보상 (3개 목표 달성)</span> <span class="reward">+300</span></li>
-              <li class="label"><span>이번에 받은 코인</span> <span class="reward" id="exercise-earned"></span></li>
-            </ul>
-          </div>
-          <input type="file" id="photo-input" accept="image/*" hidden>
-          <button type="button" class="button primary" id="photo-button"></button>
-          <p class="muted">얼굴이나 이름이 나오지 않게 운동 관련 사진을 올려주세요</p>
-          <div class="preview" id="preview">
-            <span id="preview-empty">올린 사진 미리보기</span>
-            <img id="preview-photo" alt="올린 사진 미리보기" hidden>
+        </div>
+        <div class="win">
+          <h2 class="win-title">사진</h2>
+          <div class="win-body">
+            <input type="file" id="photo-input" accept="image/*" hidden>
+            <button type="button" class="button primary" id="photo-button"></button>
+            <p class="muted">얼굴이나 이름이 나오지 않게 운동 관련 사진을 올려주세요</p>
+            <div class="preview" id="preview">
+              <span id="preview-empty">올린 사진 미리보기</span>
+              <img id="preview-photo" alt="올린 사진 미리보기" hidden>
+            </div>
           </div>
         </div>
       </section>
@@ -168,42 +204,46 @@
       <!-- 설정 (C-1) -->
       <section class="screen" id="screen-settings" hidden>
         <h1>설정</h1>
-        <form class="card" id="goal-form">
-          <h2>목표 바꾸기</h2>
-          <div class="goal-line">
-            <label for="study-goal">학습시간</label>
-            <input class="input input-number" id="study-goal" type="text" inputmode="numeric" autocomplete="off">
-            <span>분</span>
+        <form class="win" id="goal-form">
+          <h2 class="win-title">목표 바꾸기</h2>
+          <div class="win-body">
+            <div class="goal-line">
+              <label for="study-goal">학습시간</label>
+              <input class="input input-number" id="study-goal" type="text" inputmode="numeric" autocomplete="off">
+              <span>분</span>
+            </div>
+            <button type="submit" class="button primary">저장</button>
+            <p class="note" id="goal-message" role="status"></p>
           </div>
-          <button type="submit" class="button primary">저장</button>
-          <p class="muted" id="goal-message" role="status"></p>
         </form>
 
-        <div class="card">
-          <div class="switch-line">
-            <h2 id="demo-title">시연 모드</h2>
+        <div class="win">
+          <h2 class="win-title" id="demo-title">시연 모드</h2>
+          <div class="win-body">
             <button type="button" class="button" id="demo-switch" role="switch" aria-labelledby="demo-title"></button>
-          </div>
-          <!-- 시연 모드를 켰을 때만 보인다 -->
-          <div class="demo-tools" id="demo-tools" hidden>
-            <pre class="ascii" data-art="timeCar"></pre>
-            <p class="meme-line"><span class="meme" data-meme="demo"></span></p>
-            <button type="button" class="button" id="demo-add">학습 30분 더하기</button>
-            <button type="button" class="button" id="demo-next-day">하루 넘기기</button>
+            <!-- 시연 모드를 켰을 때만 보인다 -->
+            <div class="stack" id="demo-tools" hidden>
+              <div class="console"><pre class="ascii" data-art="timeCar"></pre></div>
+              <div class="say"><p class="note" data-meme="demo"></p></div>
+              <button type="button" class="button" id="demo-add">학습 30분 더하기</button>
+              <button type="button" class="button" id="demo-next-day">하루 넘기기</button>
+            </div>
           </div>
         </div>
 
-        <div class="card">
-          <h2>캐릭터 바꾸기</h2>
-          <div class="character-line">
-            <img class="character-small" id="settings-character" alt="">
-            <p class="label" id="settings-character-name"></p>
+        <div class="win">
+          <h2 class="win-title">캐릭터 바꾸기</h2>
+          <div class="win-body">
+            <div class="character-line">
+              <img class="character-small" id="settings-character" alt="">
+              <p class="label" id="settings-character-name"></p>
+            </div>
+            <button type="button" class="button" id="change-character">바꾸기</button>
           </div>
-          <button type="button" class="button" id="change-character">바꾸기</button>
         </div>
 
-        <div class="card">
-          <button type="button" class="button" id="reset-open">기록 초기화</button>
+        <div class="win">
+          <div class="win-body"><button type="button" class="button" id="reset-open">기록 초기화</button></div>
         </div>
       </section>
     </main>
@@ -219,10 +259,10 @@
 
     <!-- 기록 초기화 확인 창 (C-2) -->
     <dialog id="reset-dialog" aria-labelledby="reset-title">
-      <div class="card">
-        <pre class="ascii" data-art="reset"></pre>
-        <h2 id="reset-title">정말 지울까요?</h2>
-        <p>모은 <span id="reset-coins"></span>코인과 직접 추가한 음식이 모두 사라지고 되돌릴 수 없어요</p>
+      <div class="say alert">
+        <div class="console"><pre class="ascii" data-art="reset"></pre></div>
+        <h2 class="note note-big" id="reset-title">정말 지울까요?</h2>
+        <p class="note">모은 <span id="reset-coins"></span>코인과 직접 추가한 음식이 모두 사라지고 되돌릴 수 없어요</p>
         <div class="buttons">
           <button type="button" class="button" id="reset-cancel">취소</button>
           <button type="button" class="button danger" id="reset-confirm">지우기</button>
@@ -232,6 +272,7 @@
   </div>
 
   <script src="foods.js"></script>
+  <script src="world.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

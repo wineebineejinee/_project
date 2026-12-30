@@ -387,17 +387,19 @@ function setText(id, text) {
 // 1300을 1,300으로 적는다
 const withComma = (number) => number.toLocaleString('ko-KR');
 
-// 단계가 바뀌면 그림, 문장, 배경색을 함께 바꾼다
+// 단계가 바뀌면 그림, 문장, 배경을 함께 바꾼다
 function drawCharacter() {
   const stage = currentStage();
-  // 캐릭터 고르기에서는 1단계 배경색을 쓴다
+  // 캐릭터 고르기에서는 1단계 배경을 쓴다
   app.dataset.stage = currentScreen === 'pick' ? 1 : stage;
+  drawWorld(document.getElementById('pick-world'), 1);
   if (!state.character) return;
   setCharacterImage(document.getElementById('main-character'), state.character, stage);
   setCharacterImage(document.getElementById('settings-character'), state.character, stage);
   setText('settings-character-name', CHARACTERS[state.character]);
   setText('stage-name', `${stage}단계 ${STAGES[stage].name}`);
   setText('stage-meme', MEMES[`stage${stage}`]);
+  drawWorld(document.getElementById('main-world'), stage);
 }
 
 // 다음 추가 보상에 부족한 목표를 알려준다
@@ -414,6 +416,7 @@ function drawMain() {
   const stage = currentStage();
   const next = STAGES[stage + 1];
   setText('coins', withComma(state.coins));
+  setText('hud-coins', withComma(state.coins));
   setText('next-stage', next ? `다음 단계까지 ${withComma(next.coins - state.coins)}코인` : '최고 단계예요');
   const from = STAGES[stage].coins;
   setBar(document.getElementById('coin-bar'),
@@ -706,7 +709,7 @@ function drawMeal() {
   document.getElementById('meal').replaceChildren(...foods.map((food, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'button';
+    button.className = 'button small';
     button.textContent = '빼기';
     button.setAttribute('aria-label', `${food.name} 빼기`);
     button.addEventListener('click', () => removeFromMeal(index));
@@ -900,14 +903,16 @@ function drawExercise() {
   const checking = exerciseScene === 'checking';
   const passed = exerciseScene === 'pass';
   const judgedByAi = passed || exerciseScene === 'fail';
+  const failedToCheck = exerciseScene === 'limit' || exerciseScene === 'error';
 
   drawArt(document.getElementById('exercise-art'), art);
   document.getElementById('exercise-meme-line').hidden = !meme;
   setText('exercise-meme', meme ? MEMES[meme] : '');
-  document.getElementById('exercise-title').hidden = !title;
-  setText('exercise-title', title ?? '');
-  document.getElementById('exercise-reason').hidden = !judgedByAi;
-  setText('exercise-reason', judgedByAi ? `이유: ${exerciseReason}` : '');
+  // 판정했으면 결과와 이유를, 확인하지 못했으면 안내 문구만 보여준다
+  document.getElementById('exercise-result').hidden = !judgedByAi && !failedToCheck;
+  document.getElementById('exercise-title').hidden = !judgedByAi;
+  setText('exercise-title', judgedByAi ? title : '');
+  setText('exercise-reason', judgedByAi ? `이유: ${exerciseReason}` : title ?? '');
 
   document.getElementById('exercise-reward').hidden = !passed;
   document.getElementById('exercise-bonus').hidden = exerciseEarned <= GOAL_COINS;
@@ -1027,7 +1032,9 @@ for (const character of Object.keys(CHARACTERS)) {
   button.type = 'button';
   const img = document.createElement('img');
   setCharacterImage(img, character, 1);
-  button.append(img, CHARACTERS[character]);
+  const name = document.createElement('span');
+  name.textContent = CHARACTERS[character];
+  button.append(img, name);
   button.addEventListener('click', () => pickCharacter(character));
   document.getElementById('pick-list').append(button);
 }
@@ -1091,6 +1098,9 @@ window.addEventListener('storage', () => {
     showScreen('pick');
   }
 });
+
+// 화면 너비가 바뀌면 배경을 다시 그린다
+window.addEventListener('resize', drawCharacter);
 
 catchUp();
 drawAll();

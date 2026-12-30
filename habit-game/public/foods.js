@@ -1,0 +1,36 @@
+// 기본 음식 목록. 모두 1인분 기준이다. (kcal: 열량, protein: 단백질 g)
+// 자료 출처: 식품의약품안전처 전국통합식품영양성분정보(음식)표준데이터
+// make_foods.py가 만든 파일이다. 음식을 바꾸려면 make_foods.py를 고치고 다시 실행한다.
+
+const FOODS = [
+  { name: '가래떡', kcal: 210, protein: 4.0 },
+  { name: '가자미구이', kcal: 246, protein: 37.4 },
+  { name: '가지나물', kcal: 18, protein: 0.7 },
+  { name: '잡곡밥', kcal: 292, protein: 10.6 },
+  { name: '현미밥', kcal: 396, protein: 7.1 },
+  { name: '비빔밥', kcal: 639, protein: 30.9 },
+  { name: '김밥', kcal: 322, protein: 11.1 },
+  { name: '김치볶음밥', kcal: 551, protein: 17.6 },
+  { name: '카레라이스', kcal: 518, protein: 14.9 },
+  { name: '라면', kcal: 451, protein: 9.5 },
+  { name: '자장면', kcal: 528, protein: 16.1 },
+  { name: '칼국수', kcal: 539, protein: 23.1 },
+  { name: '떡볶이', kcal: 259, protein: 6.3 },
+  { name: '된장찌개', kcal: 92, protein: 6.8 },
+  { name: '돼지고기김치찌개', kcal: 90, protein: 8.5 },
+  { name: '미역국', kcal: 48, protein: 2.6 },
+  { name: '삼계탕', kcal: 909, protein: 96.1 },
+  { name: '소불고기', kcal: 340, protein: 32.8 },
+  { name: '제육볶음', kcal: 488, protein: 30.4 },
+  { name: '닭볶음탕', kcal: 333, protein: 35.7 },
+  { name: '삼겹살구이', kcal: 934, protein: 45.1 },
+  { name: '고등어구이', kcal: 680, protein: 46.8 },
+  { name: '달걀말이', kcal: 193, protein: 17.2 },
+  { name: '달걀후라이', kcal: 125, protein: 9.4 },
+  { name: '두부부침', kcal: 140, protein: 10.9 },
+  { name: '콩나물무침', kcal: 35, protein: 1.9 },
+  { name: '시금치나물', kcal: 35, protein: 1.9 },
+  { name: '깍두기', kcal: 17, protein: 0.8 },
+  { name: '햄버거', kcal: 528, protein: 25.7 },
+  { name: '참치샐러드', kcal: 227, protein: 16.2 },
+];

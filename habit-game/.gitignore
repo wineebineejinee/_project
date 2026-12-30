@@ -1,0 +1,13 @@
+# API 키를 적어 둔 파일
+.env*
+
+# 파이썬 가상환경과 임시 파일
+.venv/
+venv/
+__pycache__/
+
+# Vercel
+.vercel
+
+# 식약처 음식 자료 원본. 커서 올리지 않는다 (make_foods.py로 foods.js를 만든다)
+food-data.csv
